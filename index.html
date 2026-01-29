@@ -15,6 +15,11 @@
       box-sizing: border-box;
     }
     
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
     .font-primary {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -40,9 +45,23 @@
       box-shadow: 0 20px 40px -12px rgba(0,0,0,0.2);
     }
     
+    @media (max-width: 768px) {
+      .card-hover:hover {
+        transform: translateY(-4px);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .card-hover:hover {
+        transform: translateY(-2px);
+      }
+    }
+    
     .nav-link {
       position: relative;
       transition: color 0.3s ease;
+      padding: 0.5rem 0;
+      display: inline-block;
     }
     
     .nav-link::after {
@@ -51,9 +70,10 @@
       bottom: -4px;
       left: 0;
       width: 0;
-      height: 2px;
-      background: #fbbf24;
-      transition: width 0.3s ease;
+      height: 3px;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 2px;
     }
     
     .nav-link:hover::after,
@@ -61,40 +81,147 @@
       width: 100%;
     }
     
+    @media (max-width: 1024px) {
+      .nav-link {
+        padding: 0.75rem;
+        display: block;
+      }
+      
+      .nav-link::after {
+        bottom: 0;
+        height: 2px;
+      }
+    }
+    
     .btn-primary {
       background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
     }
     
     .btn-primary:hover {
       background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+    
+    @media (max-width: 768px) {
+      .btn-primary:hover {
+        transform: translateY(-1px);
+      }
     }
     
     .btn-secondary {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+    
+    .btn-secondary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-secondary:hover::before {
+      left: 100%;
     }
     
     .btn-secondary:hover {
       background: linear-gradient(135deg, #047857 0%, #059669 100%);
       transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+    
+    .btn-secondary:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+    
+    @media (max-width: 768px) {
+      .btn-secondary:hover {
+        transform: translateY(-1px);
+      }
     }
     
     .lang-btn {
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .lang-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(251, 191, 36, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s ease, height 0.4s ease;
+    }
+    
+    .lang-btn:hover::before {
+      width: 200%;
+      height: 200%;
     }
     
     .lang-btn.active {
       background: #fbbf24;
       color: #1e3a8a;
       font-weight: 600;
+      box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+    }
+    
+    .lang-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
     }
     
     .office-badge {
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.2) 100%);
       border: 1px solid #fbbf24;
+      animation: pulse-badge 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-badge {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(251, 191, 36, 0);
+      }
     }
     
     .section-divider {
@@ -180,6 +307,7 @@
     
     html, body {
       height: 100%;
+      scroll-behavior: smooth;
     }
     
     .app-container {
@@ -187,17 +315,66 @@
       width: 100%;
       overflow-x: hidden;
       overflow-y: auto;
+      scroll-behavior: smooth;
     }
     
-    @media (max-width: 768px) {
-      .mobile-menu {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease-out;
+    /* Custom scrollbar for desktop */
+    @media (min-width: 768px) {
+      .app-container::-webkit-scrollbar {
+        width: 12px;
       }
       
+      .app-container::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      
+      .app-container::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #1e40af, #2563eb);
+        border-radius: 6px;
+        border: 2px solid #f1f5f9;
+      }
+      
+      .app-container::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      }
+    }
+    
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(30, 64, 175, 0.98);
+      backdrop-filter: blur(10px);
+    }
+    
+    @media (max-width: 1023px) {
       .mobile-menu.open {
-        max-height: 500px;
+        max-height: 600px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      
+      .mobile-menu a {
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      
+      .mobile-menu.open a {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      
+      .mobile-menu.open a:nth-child(1) { transition-delay: 0.1s; }
+      .mobile-menu.open a:nth-child(2) { transition-delay: 0.15s; }
+      .mobile-menu.open a:nth-child(3) { transition-delay: 0.2s; }
+      .mobile-menu.open a:nth-child(4) { transition-delay: 0.25s; }
+      .mobile-menu.open a:nth-child(5) { transition-delay: 0.3s; }
+      .mobile-menu.open a:nth-child(6) { transition-delay: 0.35s; }
+    }
+    
+    @media (min-width: 1024px) {
+      .mobile-menu {
+        display: none !important;
       }
     }
   </style>
@@ -205,85 +382,85 @@
  </head>
  <body class="h-full font-primary">
   <div class="app-container" style="background-color: #f8fafc;"><!-- Navigation -->
-   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 gradient-primary shadow-lg">
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 gradient-primary shadow-xl backdrop-blur-md bg-opacity-95">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div class="flex items-center justify-between h-16 md:h-20"><!-- Logo -->
-      <div class="flex items-center gap-3">
-       <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center shadow-md">
-        <svg class="w-6 h-6 md:w-7 md:h-7" viewbox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /> <path d="M9 22V12h6v10" />
+     <div class="flex items-center justify-between h-20 md:h-24"><!-- Logo -->
+      <div class="flex items-center gap-3 sm:gap-4">
+       <div class="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-white flex items-center justify-center shadow-xl">
+        <svg class="w-7 h-7 md:w-8 md:h-8 lg:w-9 lg:h-9" viewbox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /> <path d="M9 22V12h6v10" />
         </svg>
        </div>
        <div class="hidden sm:block">
-        <p id="nav-title" class="font-bold text-base md:text-lg text-white">Waddeessaa Wereda</p>
-        <p class="text-xs text-yellow-300">Wereda Administration</p>
+        <p id="nav-title" class="font-bold text-lg md:text-xl lg:text-2xl text-white">Waddeessaa Wereda</p>
+        <p class="text-xs md:text-sm text-yellow-300 font-medium">Wereda Administration</p>
        </div>
       </div><!-- Desktop Navigation -->
-      <div class="hidden lg:flex items-center gap-6"><a href="#home" class="nav-link text-sm font-medium text-white" data-page="home">Home</a> <a href="#about" class="nav-link text-sm font-medium text-white" data-page="about">About</a> <a href="#offices" class="nav-link text-sm font-medium text-white" data-page="offices">Offices</a> <a href="#news" class="nav-link text-sm font-medium text-white" data-page="news">News</a> <a href="#contact" class="nav-link text-sm font-medium text-white" data-page="contact">Contact</a>
+      <div class="hidden lg:flex items-center gap-8 xl:gap-10"><a href="#home" class="nav-link text-base font-semibold text-white" data-page="home">Home</a> <a href="#about" class="nav-link text-base font-semibold text-white" data-page="about">About</a> <a href="#offices" class="nav-link text-base font-semibold text-white" data-page="offices">Offices</a> <a href="#news" class="nav-link text-base font-semibold text-white" data-page="news">News</a> <a href="#contact" class="nav-link text-base font-semibold text-white" data-page="contact">Contact</a>
       </div><!-- Language Switcher -->
-      <div class="hidden md:flex items-center gap-2 bg-white/10 rounded-lg p-1"><button class="lang-btn px-3 py-1.5 rounded-md text-xs font-medium text-white active" data-lang="en">EN</button> <button class="lang-btn px-3 py-1.5 rounded-md text-xs font-medium text-white" data-lang="am">አማ</button> <button class="lang-btn px-3 py-1.5 rounded-md text-xs font-medium text-white" data-lang="om">AF</button>
+      <div class="hidden md:flex items-center gap-2 bg-white/10 rounded-xl p-1.5 backdrop-blur-sm border border-white/20"><button class="lang-btn px-4 py-2 rounded-lg text-sm font-semibold text-white active" data-lang="en">EN</button> <button class="lang-btn px-4 py-2 rounded-lg text-sm font-semibold text-white" data-lang="am">አማ</button> <button class="lang-btn px-4 py-2 rounded-lg text-sm font-semibold text-white" data-lang="om">AF</button>
       </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-white">
        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
        </svg></button>
      </div><!-- Mobile Menu -->
      <div id="mobile-menu" class="mobile-menu lg:hidden">
       <div class="flex flex-col gap-3 pb-4"><a href="#home" class="px-3 py-2 rounded-lg text-sm font-medium text-white" data-page="home">Home</a> <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-white" data-page="about">About</a> <a href="#offices" class="px-3 py-2 rounded-lg text-sm font-medium text-white" data-page="offices">Offices</a> <a href="#news" class="px-3 py-2 rounded-lg text-sm font-medium text-white" data-page="news">News</a> <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-white" data-page="contact">Contact</a>
-       <div class="flex gap-2 px-3 pt-2"><button class="lang-btn flex-1 px-3 py-2 rounded-md text-xs font-medium text-white active" data-lang="en">English</button> <button class="lang-btn flex-1 px-3 py-2 rounded-md text-xs font-medium text-white" data-lang="am">አማርኛ</button> <button class="lang-btn flex-1 px-3 py-2 rounded-md text-xs font-medium text-white" data-lang="om">Afaan Oromo</button>
+       <div class="flex gap-2 px-3 pt-2"><button class="lang-btn flex-1 px-3 py-2 rounded-md text-xs font-medium text-white active" data-lang="en">English</button> <button class="lang-btn flex-1 px-3 py-2 rounded-md text-xs font-medium text-white" data-lang="am">አማር�����</button> <button class="lang-btn flex-1 px-3 py-2 rounded-md text-xs font-medium text-white" data-lang="om">Afaan Oromo</button>
        </div>
       </div>
      </div>
     </div>
    </nav><!-- Main Content Container -->
-   <div id="main-content" class="pt-16 md:pt-20"><!-- HOME PAGE -->
+   <div id="main-content" class="pt-20 md:pt-24"><!-- HOME PAGE -->
     <div id="page-home" class="page-content"><!-- Hero Section -->
-     <section class="relative gradient-primary py-12 sm:py-16 md:py-24 lg:py-32">
+     <section class="relative gradient-primary py-16 sm:py-20 md:py-28 lg:py-36 xl:py-40 min-h-[600px] sm:min-h-[700px] lg:min-h-[800px] flex items-center">
       <div class="absolute inset-0 opacity-10">
        <div style="background-image: url('data:image/svg+xml,%3Csvg width=\" 60\ height="\&quot;60\&quot;" viewbox="\&quot;0" 0 60 xmlns="\&quot;http://www.w3.org/2000/svg\&quot;%3E%3Cg" fill="\&quot;none\&quot;" fill-rule="\&quot;evenodd\&quot;%3E%3Cg" fill-opacity="\&quot;1\&quot;%3E%3Cpath" d="\&quot;M36" 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30v0h-2v4h-4v2h4v4h2v6h4v4h-4z\ %3e%3c g%3e%3c svg%3e); background-size: 60px 60px;></div>
       </div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div class="text-center lg:text-left">
-         <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-4 sm:mb-6 animate-fade-in text-xs sm:text-sm" style="background-color: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24;"><span class="w-2 h-2 rounded-full animate-pulse bg-yellow-300"></span> <span id="hero-badge" class="font-medium text-yellow-300">Official Government Portal</span>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div class="text-center lg:text-left space-y-6 sm:space-y-8">
+         <div class="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full mb-2 animate-fade-in text-sm sm:text-base" style="background-color: rgba(251, 191, 36, 0.2); border: 1px solid #fbbf24;"><span class="w-2.5 h-2.5 rounded-full animate-pulse bg-yellow-300"></span> <span id="hero-badge" class="font-semibold text-yellow-300">Official Government Portal</span>
          </div>
-         <h1 id="hero-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 leading-tight text-white animate-fade-in delay-100">Welcome to Waddeessaa Wereda Administration</h1>
-         <div class="overflow-hidden mb-4 sm:mb-6 animate-fade-in delay-150" style="width: 100%;">
-          <p id="hero-motto" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-yellow-300 font-ethiopic moving-motto" style="font-weight: 900;">"NAMA BOODA RAFNEE, NAMA DURA DAMMAQNE"</p>
+         <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.1] text-white animate-fade-in delay-100">Welcome to Waddeessaa Wereda Administration</h1>
+         <div class="overflow-hidden py-3 sm:py-4 animate-fade-in delay-150 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10">
+          <p id="hero-motto" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-yellow-300 font-ethiopic moving-motto px-4" style="font-weight: 900;">"NAMA BOODA RAFNEE, NAMA DURA DAMMAQNE"</p>
          </div>
-         <p id="hero-subtitle" class="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 leading-relaxed text-blue-100 animate-fade-in delay-200">Serving our community with transparency, efficiency, and dedication. Access government services, stay informed, and connect with your local administration.</p>
-         <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start animate-fade-in delay-300"><a href="#offices" class="btn-primary px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-center text-white shadow-xl text-sm sm:text-base"> <span id="btn-explore">Explore Offices</span> </a> <a href="#contact" class="btn-secondary px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-center text-white shadow-xl text-sm sm:text-base"> <span id="btn-contact">Contact Us</span> </a>
+         <p id="hero-subtitle" class="text-lg sm:text-xl lg:text-2xl leading-relaxed text-blue-50 animate-fade-in delay-200 max-w-2xl mx-auto lg:mx-0">Serving our community with transparency, efficiency, and dedication. Access government services, stay informed, and connect with your local administration.</p>
+         <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center lg:justify-start animate-fade-in delay-300 pt-2"><a href="#offices" class="btn-primary px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-center text-white shadow-2xl text-base sm:text-lg"> <span id="btn-explore">Explore Offices</span> </a> <a href="#contact" class="btn-secondary px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-center text-white shadow-2xl text-base sm:text-lg"> <span id="btn-contact">Contact Us</span> </a>
          </div>
         </div><!-- Hero Stats -->
         <div class="mt-8 lg:mt-0">
-         <div class="bg-white/10 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-white/20">
-          <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
-           <div class="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center shadow-lg">
-            <div class="text-2xl sm:text-3xl font-bold text-blue-900">
+         <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-white/20 shadow-2xl">
+          <div class="grid grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+           <div class="bg-white rounded-2xl p-6 sm:p-7 lg:p-8 text-center shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-black text-blue-900 mb-2">
              9
             </div>
-            <div id="stat-offices" class="text-xs sm:text-sm text-gray-600 mt-1">
+            <div id="stat-offices" class="text-sm sm:text-base font-semibold text-gray-600">
              Government Offices
             </div>
            </div>
-           <div class="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center shadow-lg">
-            <div class="text-2xl sm:text-3xl font-bold text-blue-900">
+           <div class="bg-white rounded-2xl p-6 sm:p-7 lg:p-8 text-center shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-black text-blue-900 mb-2">
              150K+
             </div>
-            <div id="stat-population" class="text-xs sm:text-sm text-gray-600 mt-1">
+            <div id="stat-population" class="text-sm sm:text-base font-semibold text-gray-600">
              Population
             </div>
            </div>
-           <div class="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center shadow-lg">
-            <div class="text-2xl sm:text-3xl font-bold text-blue-900">
+           <div class="bg-white rounded-2xl p-6 sm:p-7 lg:p-8 text-center shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-black text-blue-900 mb-2">
              40+
             </div>
-            <div id="stat-services" class="text-xs sm:text-sm text-gray-600 mt-1">
+            <div id="stat-services" class="text-sm sm:text-base font-semibold text-gray-600">
              Services Offered
             </div>
            </div>
-           <div class="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center shadow-lg">
-            <div class="text-2xl sm:text-3xl font-bold text-blue-900">
+           <div class="bg-white rounded-2xl p-6 sm:p-7 lg:p-8 text-center shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-black text-blue-900 mb-2">
              24/7
             </div>
-            <div id="stat-support" class="text-xs sm:text-sm text-gray-600 mt-1">
+            <div id="stat-support" class="text-sm sm:text-base font-semibold text-gray-600">
              Online Access
             </div>
            </div>
@@ -293,44 +470,44 @@
        </div>
       </div>
      </section><!-- Quick Services Section -->
-     <section class="py-12 sm:py-16 lg:py-20 bg-white">
+     <section class="py-16 sm:py-20 lg:py-28 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       <div class="text-center mb-8 sm:mb-12 lg:mb-16"><span class="inline-block px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4 bg-blue-100 text-blue-900">Quick Access</span>
-        <h2 id="quick-services-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-gray-900">Popular Services</h2>
-        <p id="quick-services-subtitle" class="text-sm sm:text-base lg:text-lg text-gray-600 max-w-2xl mx-auto px-4">Fast access to the most commonly requested services</p>
+       <div class="text-center mb-12 sm:mb-16 lg:mb-20"><span class="inline-block px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold mb-4 sm:mb-5 bg-blue-100 text-blue-900">Quick Access</span>
+        <h2 id="quick-services-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 sm:mb-5 text-gray-900">Popular Services</h2>
+        <p id="quick-services-subtitle" class="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 leading-relaxed">Fast access to the most commonly requested services</p>
        </div>
-       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"><!-- Quick Service 1 -->
-        <div class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-blue-200 cursor-pointer">
-         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl bg-blue-600 flex items-center justify-center mb-3 sm:mb-4">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"><!-- Quick Service 1 -->
+        <div class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border-2 border-blue-200 cursor-pointer">
+         <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl sm:rounded-2xl bg-blue-600 flex items-center justify-center mb-4 sm:mb-5 shadow-lg">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
          </div>
-         <h3 class="font-bold text-base sm:text-lg mb-2 text-gray-900">ID &amp; Documents</h3>
-         <p class="text-xs sm:text-sm text-gray-600">Birth certificates, ID cards, residence permits</p>
+         <h3 class="font-bold text-xl sm:text-2xl mb-3 text-gray-900">ID &amp; Documents</h3>
+         <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Birth certificates, ID cards, residence permits</p>
         </div><!-- Quick Service 2 -->
-        <div class="card-hover bg-gradient-to-br from-green-50 to-green-100 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-green-200 cursor-pointer">
-         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl bg-green-600 flex items-center justify-center mb-3 sm:mb-4">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        <div class="card-hover bg-gradient-to-br from-green-50 to-green-100 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border-2 border-green-200 cursor-pointer">
+         <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl sm:rounded-2xl bg-green-600 flex items-center justify-center mb-4 sm:mb-5 shadow-lg">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
           </svg>
          </div>
-         <h3 class="font-bold text-base sm:text-lg mb-2 text-gray-900">Land Services</h3>
-         <p class="text-xs sm:text-sm text-gray-600">Property registration, land permits</p>
+         <h3 class="font-bold text-xl sm:text-2xl mb-3 text-gray-900">Land Services</h3>
+         <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Property registration, land permits</p>
         </div><!-- Quick Service 3 -->
-        <div class="card-hover bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-yellow-200 cursor-pointer">
-         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl bg-yellow-600 flex items-center justify-center mb-3 sm:mb-4">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <div class="card-hover bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border-2 border-yellow-200 cursor-pointer">
+         <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl sm:rounded-2xl bg-yellow-600 flex items-center justify-center mb-4 sm:mb-5 shadow-lg">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
          </div>
-         <h3 class="font-bold text-base sm:text-lg mb-2 text-gray-900">Tax Payments</h3>
-         <p class="text-xs sm:text-sm text-gray-600">Property tax, business licenses</p>
+         <h3 class="font-bold text-xl sm:text-2xl mb-3 text-gray-900">Tax Payments</h3>
+         <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Property tax, business licenses</p>
         </div><!-- Quick Service 4 -->
-        <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-purple-200 cursor-pointer">
-         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl bg-purple-600 flex items-center justify-center mb-3 sm:mb-4">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border-2 border-purple-200 cursor-pointer">
+         <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl sm:rounded-2xl bg-purple-600 flex items-center justify-center mb-4 sm:mb-5 shadow-lg">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
          </div>
-         <h3 class="font-bold text-base sm:text-lg mb-2 text-gray-900">Appointments</h3>
-         <p class="text-xs sm:text-sm text-gray-600">Schedule office visits online</p>
+         <h3 class="font-bold text-xl sm:text-2xl mb-3 text-gray-900">Appointments</h3>
+         <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Schedule office visits online</p>
         </div>
        </div>
       </div>
@@ -919,24 +1096,24 @@
         stat_offices: 'የመንግስት ቢሮዎች',
         stat_population: 'የህዝብ ብዛት',
         stat_services: 'የሚቀርቡ አገልግሎቶች',
-        stat_support: 'የመስመር ላይ መ���ረሻ',
+        stat_support: 'የመስመር ላይ መ����ረሻ',
         quick_services_title: 'ተወዳጅ አገልግሎቶች',
-        quick_services_subtitle: 'በብዛት ለሚጠየቁ አገልግሎቶች ፈጣን መዳረሻ',
+        quick_services_subtitle: 'በብዛት ለ���ጠየቁ አገልግሎቶች ፈጣን መዳረሻ',
         emergency_title: 'የአደጋ ጊዜ ስልክ',
         emergency_subtitle: 'ለአስቸኳይ ጉዳዮች 24/7 ይገኛል',
         emergency_number: '📞 911',
         admin_hotline: '+251 11 123 4567',
         about_title: 'ወዴሳ ወረዳ አስተዳደር',
-        about_subtitle: 'ማህበረሰባችንን በእርካ����� ግልጽነት እና ተጠያቂነት ለማገልገል ���ርጠኛ',
+        about_subtitle: 'ማህበረሰባችንን በእርካ����� ግ�����ነት እና ተጠያቂነት ለማገልገል ���ርጠኛ',
         mission_title: 'ተልዕኮአችን',
         mission_text: 'ለቆይ ፋቼ ከተማ ነዋሪዎች የህይወት ጥራትን የሚያሻ��ሉ ቀልጣፋ፣ ተደራሽ እና በዜጎች ላይ የተመሰረቱ የመንግስት አገልግሎቶችን ለመስጠት። ዘላቂ ልማትን ለማሳደግ፣ ግልጽነትን ለማስፋፋት እና በሁሉም የአስተዳደር ጉዳዮች ላይ ሁሉን አቀፍ ተሳትፎን ለማረጋገጥ እንጥራለን።',
         vision_title: 'ራዕያችን',
-        vision_text: 'በኢትዮጵያ ውስጥ በፈጠራ፣ በቅልጥፍና እና በማህበረሰብ ተሳትፎ የተለየ የአርአያ ከተማ አስተዳደር ለመሆን። እያንዳንዱ ነዋሪ ለአስፈላጊ አገልግሎቶች እና የእድገት እድሎች ተደራሽነት ያለው ብልጽግና፣ ሰላማዊ እና ዘላቂ ማህበረሰብን እናስባለን።',
+        vision_text: 'በኢትዮጵያ ውስጥ በፈጠራ፣ በቅልጥፍና እና በማህበረሰብ ተሳትፎ የተለየ የአርአያ ከተማ አስተዳደር ለመሆን። እያንዳንዱ ነዋሪ ለአስፈላጊ አገልግሎቶች እና የእድገት እድሎች ተደራሽነት ያለው ብልጽግና፣ ሰላማዊ እና ����ላቂ ማህበረሰብን እናስባለ���።',
         values_title: 'ዋና እሴቶቻችን',
-        offices_title: 'የከተማ አስተዳደር ቢሮዎች',
-        offices_subtitle: 'ስለአገልግሎቶች፣ የመገኛ መረጃ እና ግብረመልስ ለማስገባት ቢሮ ይምረጡ',
-        news_title: 'ዜናዎች እና ማስታወቂ�����ች',
-        news_subtitle: 'ከከተማ አስተዳደር የቅርብ ጊዜ እድገቶች እና ማስታወቂያዎች ተከታተሉ',
+        offices_title: 'የከተማ አስተ���ደር ቢሮዎች',
+        offices_subtitle: 'ስለአገልግሎቶች፣ የመገኛ መረጃ እና ግብረመል�� ለማስገባት ቢሮ ይምረጡ',
+        news_title: 'ዜናዎች እና ���ስታወቂ�����ች',
+        news_subtitle: 'ከከተማ አስተዳደር የቅርብ ጊዜ እድገ��ች እና ማስታወቂያዎች ���ከታተሉ',
         contact_title: 'የ��ተማ አስተዳደርን ያግኙ',
         contact_subtitle: 'ለማንኛውም ጥያቄዎች፣ ግብረመልስ ወይም እርዳታ ያግኙን',
         contact_send_text: 'መልእክት ላክ',
@@ -992,10 +1169,10 @@
         responsibilities: [
           { en: 'Overall town administration leadership', am: 'አጠ���ላይ የከተ�� አስ���ዳደር አመራር', om: 'Hogganaa bulchiinsa magaalaa waliigalaa' },
           { en: 'Policy development and implementation', am: 'የፖሊሲ ማዘጋጀት እና መተግበር', om: 'Qophii fi hojiirra oolmaa imaammata' },
-          { en: 'Inter-office coordination', am: 'በቢሮዎች መካከል ቅንጅት', om: 'Qindoomina waajjiralee gidduu' }
+          { en: 'Inter-office coordination', am: '���ቢሮዎች ���ካከል ቅንጅት', om: 'Qindoomina waajjiralee gidduu' }
         ],
         services: [
-          { name: { en: 'Executive Orders', am: 'ሥራ አስፈፃሚ ትእዛዞች', om: 'Ajaja Raawwachiiftuu' }, time: '1-2 days', fee: 'Free' },
+          { name: { en: 'Executive Orders', am: 'ሥራ አስ���ፃሚ ትእዛዞች', om: 'Ajaja Raawwachiiftuu' }, time: '1-2 days', fee: 'Free' },
           { name: { en: 'Policy Consultation', am: 'የፖሊሲ ምክክር', om: 'Mariifannoo Imaammata' }, time: 'Schedule', fee: 'Free' }
         ]
       },
@@ -1008,7 +1185,7 @@
         about: { en: 'The Administration Office handles general administrative functions and citizen services.', am: 'የአስተዳደር ቢሮው አጠቃላይ የአስተዳደር ተግባራትን እና የዜጎች አገልግሎቶችን ይይዛል።', om: 'Waajjirri Bulchiinsaa hojiiwwan bulchiinsaa waliigalaa fi tajaajila lammiilee qabata.' },
         responsibilities: [
           { en: 'Document processing and certification', am: 'የሰነድ ሂደት እና የምስክር ወረቀት መስጠት', om: 'Adeemsa sanadaa fi ragaa kennuu' },
-          { en: 'Public records management', am: 'የሕዝብ መዝገቦች አስተዳደር', om: 'Bulchiinsa galmee hawaasaa' },
+          { en: 'Public records management', am: 'የሕዝብ መ��ገቦች አስተዳደር', om: 'Bulchiinsa galmee hawaasaa' },
           { en: 'Administrative support', am: 'የአስተዳደር ድጋፍ', om: 'Deeggarsa bulchiinsaa' }
         ],
         services: [
@@ -1039,7 +1216,7 @@
         mission: { en: 'Managing land registration and property rights', am: 'የመሬት ምዝገባ እና የንብረት መብቶችን ማስተዳደር', om: 'Galmee lafa fi mirga qabeenya bulchuu' },
         icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
         color: 'from-purple-600 to-purple-700',
-        about: { en: 'The Land Administration Office handles all matters related to land registration, property rights, and land use.', am: 'የመሬት አስተዳደር ቢሮው ከ���ሬ�� ምዝገባ፣ የንብረት መብቶች እና የመሬት አጠቃቀም ጋር የተያያዙ ሁሉንም ጉዳዮች ይይዛል።', om: 'Waajjirri Bulchiinsa Lafa dhimmoota galmee lafa, mirga qabeenya fi itti fayyadama lafa wajjin walqabatan hunda qabata.' },
+        about: { en: 'The Land Administration Office handles all matters related to land registration, property rights, and land use.', am: 'የመሬት አስተዳደር ቢሮው ከ���ሬ�� ምዝገባ፣ የን��ረት መብቶች እና የመሬት አጠቃቀም ጋር የተያያዙ ሁሉንም ጉዳዮች ይይዛል።', om: 'Waajjirri Bulchiinsa Lafa dhimmoota galmee lafa, mirga qabeenya fi itti fayyadama lafa wajjin walqabatan hunda qabata.' },
         responsibilities: [
           { en: 'Land registration and titling', am: 'የመሬት ምዝገባ እና የመሬት መብት መስጠት', om: 'Galmee fi mataduree lafa' },
           { en: 'Property transfer services', am: 'የንብረት ማስተላለፊያ አገልግሎቶች', om: 'Tajaajila darbii qabeenya' },
@@ -1056,7 +1233,7 @@
         mission: { en: 'Promoting public health and sanitation', am: 'የሕዝብ ጤና እና ንጽህና ማስፋፋት', om: 'Fayyaa fi qulqullina hawaasaa guddisuu' },
         icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
         color: 'from-red-600 to-red-700',
-        about: { en: 'The Health Office coordinates public health services, disease prevention, and sanitation programs.', am: 'የጤና ቢሮው የሕዝብ ጤና አገልግሎቶችን፣ የበሽታ መከላከያ እና የንጽህና ፕሮግራሞችን ያስተባብራል።', om: 'Waajjirri Fayyaa tajaajila fayyaa hawaasaa, ittisa dhukkubaa fi sagantaalee qulqullina qindeessa.' },
+        about: { en: 'The Health Office coordinates public health services, disease prevention, and sanitation programs.', am: 'የጤና ቢሮው የሕዝብ ጤና አገልግሎቶችን�� የበሽታ መከላከያ እና የንጽህና ፕሮግራሞችን ያስተባብራል።', om: 'Waajjirri Fayyaa tajaajila fayyaa hawaasaa, ittisa dhukkubaa fi sagantaalee qulqullina qindeessa.' },
         responsibilities: [
           { en: 'Public health programs', am: 'የሕዝብ ጤና ፕሮግራሞች', om: 'Sagantaalee fayyaa hawaasaa' },
           { en: 'Disease surveillance', am: 'የበሽታ ክትትል', om: 'Hordoffii dhukkubaa' },
@@ -1069,14 +1246,14 @@
       },
       {
         id: 'education',
-        name: { en: 'Education Office', am: 'የትምህርት ቢሮ', om: 'Waajjira Barnoota' },
-        mission: { en: 'Ensuring quality education for all residents', am: 'ለሁሉም ���ዋሪዎች ጥ��ት ያለው ትምህርት ���ረጋገጥ', om: 'Barnoota qulqullina qabu jiraattota hundaaf mirkaneessuu' },
+        name: { en: 'Education Office', am: 'የትምህ���ት ቢሮ', om: 'Waajjira Barnoota' },
+        mission: { en: 'Ensuring quality education for all residents', am: 'ለሁሉም ���ዋሪዎች ጥ��ት ያለው ትምህርት �����ጋገጥ', om: 'Barnoota qulqullina qabu jiraattota hundaaf mirkaneessuu' },
         icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
         color: 'from-indigo-600 to-indigo-700',
         about: { en: 'The Education Office oversees schools, educational programs, and student services.', am: 'የትምህርት ቢሮው ትምህርት ቤቶችን፣ የትምህርት ፕሮግራሞችን እና የተማሪ አገልግሎቶችን ይቆጣጠራል።', om: 'Waajjirri Barnoota mana barumsaa, sagantaalee barnoota fi tajaajila barattootaa to\'ata.' },
         responsibilities: [
-          { en: 'School administration oversight', am: 'የትምህርት ቤት አስተዳደር ክትትል', om: 'Hordoffii bulchiinsa mana barumsaa' },
-          { en: 'Educational quality assurance', am: 'የትምህር�� ጥ���ት ማረጋገጫ', om: 'Mirkaneessa qulqullina barnoota' },
+          { en: 'School administration oversight', am: 'የትምህርት ቤት ���ስተዳደር ክትትል', om: 'Hordoffii bulchiinsa mana barumsaa' },
+          { en: 'Educational quality assurance', am: 'የት���ህር�� ጥ���ት ማረጋገጫ', om: 'Mirkaneessa qulqullina barnoota' },
           { en: 'Student support services', am: 'የተማሪ ድጋፍ አገልግሎቶች', om: 'Tajaajila deeggarsa barattootaa' }
         ],
         services: [
@@ -1107,7 +1284,7 @@
         mission: { en: 'Protecting the environment and promoting sustainability', am: 'አካባቢን መጠበቅ እና ዘላቂነትን ማስፋፋት', om: 'Naannoo eeguu fi itti fufiinsa guddisuu' },
         icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
         color: 'from-green-600 to-green-700',
-        about: { en: 'The Environment Office manages environmental protection, waste management, and green initiatives.', am: 'የአካባቢ ጥበቃ ቢሮው የአካባቢ ��በቃ፣ የቆሻሻ አስተዳደር እና አረንጓዴ ተነሳሽነቶችን ያስተዳድራል።', om: 'Waajjirri Kunuunsa Naannoo eegumsa naannoo, bulchiinsa balfa fi kakaasaa magariisa bulcha.' },
+        about: { en: 'The Environment Office manages environmental protection, waste management, and green initiatives.', am: 'የአካባቢ ጥበቃ ቢሮው የአካባቢ ��በቃ፣ የቆሻ��� አስተዳደር ��ና አ��ንጓዴ ተነሳሽነቶችን ያስተዳድራል።', om: 'Waajjirri Kunuunsa Naannoo eegumsa naannoo, bulchiinsa balfa fi kakaasaa magariisa bulcha.' },
         responsibilities: [
           { en: 'Waste management', am: 'የ��ሻሻ አስተዳደር', om: 'Bulchiinsa balfa' },
           { en: 'Environmental protection', am: 'የ���ካባቢ ጥበ���', om: 'Eegumsa naannoo' },
@@ -1121,13 +1298,13 @@
       {
         id: 'security',
         name: { en: 'Security Office', am: 'የደህንነት ቢሮ', om: 'Waajjira Nageenyaa' },
-        mission: { en: 'Ensuring public safety and community security', am: 'የሕዝብ ደህንነት እና የማህበረሰብ ደህን�����ት ማረጋገጥ', om: 'Nageenyadhaawwaa hawaasaa fi hawaasaa mirkaneessuu' },
+        mission: { en: 'Ensuring public safety and community security', am: 'የሕዝብ ደህንነት እና የማህበረሰብ ደህ��������ት ማረጋገጥ', om: 'Nageenyadhaawwaa hawaasaa fi hawaasaa mirkaneessuu' },
         icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
         color: 'from-gray-700 to-gray-800',
         about: { en: 'The Security Office coordinates public safety, emergency response, and community policing.', am: 'የደህንነት ቢሮው የህዝብ ደህንነት፣ የአደጋ ጊዜ ምላሽ እና የማህበረሰብ ፖሊስ አገልግሎትን ያስተባብራል።', om: 'Waajjirri Nageenyaa nageenyadhaawwaa, deebii balaa fi poolisii hawaasaa qindeessa.' },
         responsibilities: [
-          { en: 'Community policing', am: 'የማህበረሰብ ፖሊስ አገልግሎት', om: 'Poolisii hawaasaa' },
-          { en: 'Emergency response', am: 'የአደጋ ጊዜ ምላሽ', om: 'Deebii balaa' },
+          { en: 'Community policing', am: 'የማ��በረሰብ ፖሊስ አገልግሎት', om: 'Poolisii hawaasaa' },
+          { en: 'Emergency response', am: 'የአ���ጋ ጊዜ ምላሽ', om: 'Deebii balaa' },
           { en: 'Public safety programs', am: 'የሕዝብ ደህንነት ፕሮግራሞች', om: 'Sagantaalee nageenyadhaawwaa' }
         ],
         services: [
@@ -1637,5 +1814,5 @@
     // Start the application
     initialize();
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c54772081e15452',t:'MTc2OTY0NDk5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c5831d5a0f48a65',t:'MTc2OTY4NDEwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
